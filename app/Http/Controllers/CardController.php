@@ -6,21 +6,29 @@ use Illuminate\Http\Request;
 
 class CardController extends Controller
 {
-    function index(Request $request){
-        
-       if($request->filled('to')){
-        return redirect() ->ruote('card.show', array_filter([
-            'to' => $request->to,
-            'form' => $request->form,
-            'wish' => $request->wish
-        ]));
+    public function index(Request $request)
+    {
+        if ($request->filled('to')) {
+            $card = $request->validate([
+                'to' => ['required', 'string', 'max:255'],
+                'from' => ['required', 'string', 'max:255'],
+                'wish' => ['required', 'string', 'max:1000'],
+            ]);
 
-       }
+            return redirect()->route('card.show', $card);
+        }
 
-       return view('card.index');
+        return view('card.index');
     }
-    function show(Request $request, string $to, string $form, string $wish){
-        return view('card.show', [compact('to','form','wish'
-        )]);
+
+    public function show(Request $request)
+    {
+        $card = $request->validate([
+            'to' => ['required', 'string', 'max:255'],
+            'from' => ['required', 'string', 'max:255'],
+            'wish' => ['required', 'string', 'max:1000'],
+        ]);
+
+        return view('card.show', $card);
     }
 }
